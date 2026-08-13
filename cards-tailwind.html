@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Three Cards — Tailwind</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-6">
+  <main class="max-w-6xl w-full">
+    <header class="mb-6 text-center">
+      <h1 class="text-2xl font-semibold">Card Grid (Tailwind)</h1>
+      <p class="text-sm text-gray-500">Three responsive cards built with Tailwind utility classes.</p>
+    </header>
+
+    <div id="vote-summary" class="mb-6">
+      <h2 class="text-lg font-semibold mb-2">Votes</h2>
+      <ul id="vote-summary-list" class="text-sm text-gray-700 space-y-1"></ul>
+    </div>
+
+    <section class="grid gap-6 sm:grid-cols-1 md:grid-cols-3">
+      <!-- Card 1 -->
+      <article data-id="card1" class="bg-white rounded-2xl shadow-md overflow-hidden transform transition hover:-translate-y-2 hover:shadow-xl">
+        <img class="w-full h-48 object-cover" src="https://picsum.photos/seed/picsum1/800/480" alt="Landscape 1">
+        <div class="p-4">
+          <h3 class="text-lg font-medium">Mountain Retreat</h3>
+          <p class="mt-2 text-sm text-gray-600">A calm mountain getaway with scenic views and fresh air.</p>
+          <div class="mt-4">
+            <button class="vote-btn inline-block px-3 py-1.5 bg-blue-600 text-white text-sm rounded-md hover:bg-blue-700" data-id="card1">Vote</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article data-id="card2" class="bg-white rounded-2xl shadow-md overflow-hidden transform transition hover:-translate-y-2 hover:shadow-xl">
+        <img class="w-full h-48 object-cover" src="https://picsum.photos/seed/picsum2/800/480" alt="Landscape 2">
+        <div class="p-4">
+          <h3 class="text-lg font-medium">City Lights</h3>
+          <p class="mt-2 text-sm text-gray-600">Experience vibrant city life with great food and culture.</p>
+          <div class="mt-4">
+            <button class="vote-btn inline-block px-3 py-1.5 bg-green-600 text-white text-sm rounded-md hover:bg-green-700" data-id="card2">Vote</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article data-id="card3" class="bg-white rounded-2xl shadow-md overflow-hidden transform transition hover:-translate-y-2 hover:shadow-xl">
+        <img class="w-full h-48 object-cover" src="https://picsum.photos/seed/picsum3/800/480" alt="Landscape 3">
+        <div class="p-4">
+          <h3 class="text-lg font-medium">Coastal Escape</h3>
+          <p class="mt-2 text-sm text-gray-600">Sunny beaches and relaxing seaside activities.</p>
+          <div class="mt-4">
+            <button class="vote-btn inline-block px-3 py-1.5 bg-indigo-600 text-white text-sm rounded-md hover:bg-indigo-700" data-id="card3">Vote</button>
+          </div>
+        </div>
+      </article>
+    </section>
+    
+    <script>
+    (function(){
+      const STORAGE_KEY = 'cardVotes';
+      const ids = ['card1','card2','card3'];
+      const summaryList = document.getElementById('vote-summary-list');
+      let votes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      ids.forEach(id => { if(!(id in votes)) votes[id] = 0; });
+
+      function renderSummary(){
+        summaryList.innerHTML = ids.map(id => {
+          const titleEl = document.querySelector(`[data-id="${id}"] h3`);
+          const title = titleEl ? titleEl.textContent.trim() : id;
+          const count = votes[id] || 0;
+          return `<li class="flex items-center justify-between"><span>${title}</span><strong class="ml-4">${count}</strong></li>`;
+        }).join('');
+      }
+
+      document.querySelectorAll('.vote-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          votes[id] = (votes[id] || 0) + 1;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(votes));
+          renderSummary();
+        });
+      });
+
+      renderSummary();
+    })();
+    </script>
+  </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* Basic page reset */
+:root{
+  --card-width: 320px;
+  --radius: 12px;
+  --shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(180deg,#f6f8fb,#ffffff);
+  color:#111;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:3rem;
+}
+.card-container{display:flex;align-items:center;justify-content:center}
+.card{
+  width:var(--card-width);
+  background:linear-gradient(180deg,#fff,#fbfdff);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:transform .22s ease, box-shadow .22s ease;
+  transform-origin:center;
+}
+.card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 20px 40px rgba(0,0,0,0.14)}
+.card-image{display:block;width:100%;height:auto;object-fit:cover}
+.card-body{padding:1rem 1.25rem}
+.card-title{margin:0 0 .5rem;font-size:1.125rem}
+.card-text{margin:0;color:#555;line-height:1.4;font-size:.95rem}
+
+/* Responsive: scale card on larger screens */
+@media (min-width:768px){
+  :root{--card-width:420px}
+}
